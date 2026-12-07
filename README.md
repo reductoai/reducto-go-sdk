@@ -2,15 +2,16 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/reductoai/reducto-go-sdk.svg)](https://pkg.go.dev/github.com/reductoai/reducto-go-sdk)
 
-The Reducto Go library provides convenient access to the Reducto REST API from any Go 1.23+
+The Reducto Go library provides convenient access to the [Reducto](https://reducto.ai) REST API — the agentic document platform for [Parse](https://reducto.ai/parse), [Extract](https://reducto.ai/extract), [Split](https://reducto.ai/split), and [Edit](https://reducto.ai/edit) — from any Go 1.23+
 application. It covers every endpoint, includes types for all request and response fields,
 and depends only on the standard library.
 
 ## Documentation
 
-The REST API documentation can be found on [docs.reductoai.com](https://docs.reductoai.com).
+The REST API documentation can be found on [docs.reducto.ai](https://docs.reducto.ai).
 The full API of this library can be found on
 [pkg.go.dev](https://pkg.go.dev/github.com/reductoai/reducto-go-sdk).
+Get an API key at [studio.reducto.ai](https://studio.reducto.ai).
 
 ## Installation
 
