@@ -478,6 +478,8 @@ type EditResponse struct {
 	FormSchema []EditWidget `json:"form_schema,omitempty"`
 	// Usage information for the edit operation, including number of pages and credits charged.
 	Usage *ParseUsage `json:"usage,omitempty"`
+	// Warnings about the edit, for example when no form fields were filled.
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 func (v EditResponse) MarshalJSON() ([]byte, error) {
@@ -515,6 +517,9 @@ type EditWidget struct {
 	// FontSize: Font size in points for this specific field. Takes priority over the global font_size
 	// in EditOptions. If not set, falls back to the global font_size, then to auto-calculated sizing.
 	FontSize *float64 `json:"font_size,omitempty"`
+	// Filled: Response only. True if Reducto wrote a value to this widget, False if it was left
+	// empty. Ignored in requests.
+	Filled *bool `json:"filled,omitempty"`
 }
 
 // Enhance: Optional model passes that improve the output: agentic table, figure and text
@@ -1065,13 +1070,16 @@ type Settings struct {
 	DocumentPassword *string `json:"document_password,omitempty"`
 	// HybridVPC: Hybrid VPC request-scoped settings.
 	HybridVPC *HybridVpcSettings `json:"hybrid_vpc,omitempty"`
-	// Model: The parse model to use. 'r-1' is the R-1 full-page parse model, which parses each page in
-	// a single generation. 'r-1-mini' is a smaller, faster R-1 model, billed at the R-1 Mini rate.
-	// Outside the AU region, a page that 'r-1-mini' cannot parse is parsed again with 'r-1'.
-	// 'r-1-mini' does not accept spreadsheets, and is not available on-prem. 'legacy' is the previous
-	// parsing pipeline. Defaults to 'legacy' unless your organization was created on the r-1 plan, in
-	// which case it defaults to 'r-1'.
+	// Model: The parse model to use. 'r-1' is the stable flagship model, updated about every 2 to 3
+	// months. 'r-1-mini' is a lower-cost R-1 model. 'r-1-latest' and 'r-1-mini-latest' opt in to the
+	// newest R-1 checkpoints before they promote to the stable models. 'r-1-mini' and
+	// 'r-1-mini-latest' do not accept spreadsheets. 'legacy' pins the previous parsing pipeline.
+	// Defaults to 'r-1'.
 	Model SettingsModel `json:"model,omitempty"`
+	// AutoRoute: With model 'r-1-mini', route pages that R-1 mini's router scores as hard (charts,
+	// difficult handwriting, very complex tables) to 'r-1', and run the job on 'r-1' when the org is
+	// at its R-1 mini concurrency limit. Hosted only. Default: false.
+	AutoRoute *bool `json:"auto_route,omitempty"`
 }
 
 // SingleJob: One row of the jobs list.
@@ -1665,8 +1673,9 @@ const (
 type ExtractUsageBreakdownExtractModel string
 
 const (
-	ExtractUsageBreakdownExtractModelExtract     ExtractUsageBreakdownExtractModel = "Extract"
-	ExtractUsageBreakdownExtractModelDeepExtract ExtractUsageBreakdownExtractModel = "Deep Extract"
+	ExtractUsageBreakdownExtractModelExtract        ExtractUsageBreakdownExtractModel = "Extract"
+	ExtractUsageBreakdownExtractModelDeepExtract    ExtractUsageBreakdownExtractModel = "Deep Extract"
+	ExtractUsageBreakdownExtractModelDeepExtractV4c ExtractUsageBreakdownExtractModel = "Deep Extract v4c"
 )
 
 type ExtractUsageBreakdownTier string
@@ -1804,9 +1813,11 @@ const (
 type SettingsModel string
 
 const (
-	SettingsModelR1     SettingsModel = "r-1"
-	SettingsModelR1Mini SettingsModel = "r-1-mini"
-	SettingsModelLegacy SettingsModel = "legacy"
+	SettingsModelR1           SettingsModel = "r-1"
+	SettingsModelR1Mini       SettingsModel = "r-1-mini"
+	SettingsModelR1Latest     SettingsModel = "r-1-latest"
+	SettingsModelR1MiniLatest SettingsModel = "r-1-mini-latest"
+	SettingsModelLegacy       SettingsModel = "legacy"
 )
 
 // SettingsOCRSystem: The OCR system for legacy Parse. Standard is the best multilingual OCR
