@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (2026-12-08)
+
+### Added
+
+- `SettingsModelR1Latest` (`r-1-latest`) and `SettingsModelR1MiniLatest` (`r-1-mini-latest`) for
+  `Settings.Model`: opt in to the newest R-1 checkpoints before they become the stable models.
+- `Settings.AutoRoute`: with `r-1-mini`, route hard pages (charts, difficult handwriting, very
+  complex tables) to `r-1`. Hosted only.
+- `EditResponse.Warnings` and `EditWidget.Filled` (response only).
+- `ExtractUsageBreakdownExtractModelDeepExtractV4c` (`Deep Extract v4c`) for the usage `extract_model`.
+
 ## 0.3.0 (2026-11-04)
 
 ### Added
